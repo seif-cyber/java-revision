@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل الشامل لاحتراف جافا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2980b9;
+            --secondary: #2c3e50;
+            --success: #27ae60;
+            --warning: #d35400;
+            --bg: #f8f9fa;
+            --text: #333;
+        }
+        body { font-family: 'Noto Kufi Arabic', 'Noto Sans', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.7; }
+        header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--primary)); color: white; text-align: center; padding: 3rem 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .creator-credit { position: absolute; top: 1rem; right: 1.5rem; text-decoration: none; color: rgba(255,255,255,0.8); font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.3); padding: 0.4rem 0.8rem; border-radius: 20px; transition: 0.3s; z-index: 101; }
+        .creator-credit:hover { color: white; background: rgba(255,255,255,0.1); border-color: white; transform: translateY(-2px); }
+        header h1 { margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        header p { margin: 1rem 0 0; font-size: 1.2rem; opacity: 0.9; }
+        .tabs { display: flex; justify-content: center; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+        .tab { padding: 1rem 2rem; cursor: pointer; font-weight: bold; color: var(--secondary); border-bottom: 3px solid transparent; transition: 0.3s; }
+        .tab:hover, .tab.active { color: var(--primary); border-bottom-color: var(--primary); background: #f8f9fa; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h2 { color: var(--primary); border-right: 4px solid var(--primary); padding-right: 15px; margin-top: 3rem; }
+        h3 { color: var(--secondary); margin-top: 1.5rem; }
+        ul { list-style: none; padding-right: 0; }
+        ul li { position: relative; padding-right: 1.5rem; margin-bottom: 0.5rem; }
+        ul li::before { content: "•"; color: var(--primary); font-weight: bold; position: absolute; right: 0; }
+        code { font-family: 'Noto Sans Mono', monospace; background: #eef1f5; color: #c0392b; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; direction: ltr; unicode-bidi: embed; }
+        .examtrap { border: 2px dashed var(--warning); background: #fff3e0; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; position: relative; }
+        .examtrap strong { color: var(--warning); display: block; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .cheatbox { border: 2px solid var(--primary); background: #e3f2fd; padding: 2rem; border-radius: 8px; margin: 2rem 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .cheatbox h3 { text-align: center; color: var(--primary); margin-top: 0; font-size: 1.6rem; }
+        
+        .section-title { font-size: 1.5rem; color: var(--primary); margin: 3rem 0 1.5rem; direction: ltr; text-align: left; border-bottom: 2px dashed #eee; padding-bottom: 0.5rem; }
+        .mcq { background: #fff; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .mcq-q { font-weight: bold; font-size: 1.1rem; margin-bottom: 1rem; color: var(--secondary); direction: ltr; text-align: left; }
+        .options { display: flex; flex-direction: column; gap: 0.5rem; direction: ltr; text-align: left; }
+        .op { background: #f8f9fa; border: 2px solid #eee; padding: 0.8rem 1rem; border-radius: 8px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; }
+        .op:hover { border-color: var(--primary); background: #f0f4f8; }
+        .op input { margin-right: 12px; transform: scale(1.2); cursor: pointer; }
+        .op.is-correct { background: #e8f5e9; border-color: var(--success); color: #1b5e20; pointer-events: none; }
+        .op.is-wrong { background: #ffebee; border-color: #f44336; color: #b71c1c; pointer-events: none; }
+        .op.is-correct::after { content: "✓"; margin-left: auto; color: var(--success); font-weight: bold; font-size: 1.2rem; }
+        .op.is-wrong::after { content: "✗"; margin-left: auto; color: var(--warning); font-weight: bold; font-size: 1.2rem; }
+        
+        footer { text-align: center; padding: 2rem; background: var(--secondary); color: white; margin-top: 4rem; }
+        .score-bar { position: sticky; top: 60px; background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 90; font-weight: bold; }
+        .score-bar .stats { font-size: 1.2rem; }
+        .score-bar .progress-info { font-size: 0.9rem; opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="https://seifhossam.com" target="_blank" class="creator-credit">Created by Seif</a>
+    <h1>الدليل الشامل لاحتراف جافا</h1>
+    <p>Java Masterclass & MCQs Study Guide</p>
+</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="showTab('guide')">الدليل الشامل (Study Guide)</div>
+    <div class="tab" onclick="showTab('mcqs')">بنك الأسئلة (200 MCQs)</div>
+</div>
+
+<div class="container">
+    <div id="guide" class="section active">
+        <h2>الوحدة الأولى: الأساسيات وبناء الجملة (Java Syntax & Basics)</h2>
+        <h3>1. دورة حياة برنامج الجافا (Compilation & Execution)</h3>
+        <ul>
+            <li><strong>الكتابة:</strong> نكتب الكود في ملف امتداده <code>.java</code>.</li>
+            <li><strong>الترجمة (Compile):</strong> نستخدم الأمر <code>javac</code> لتحويل الكود إلى لغة يفهمها الكمبيوتر (Bytecode)، وينتج ملف امتداده <code>.class</code>.</li>
+            <li><strong>التشغيل (Run):</strong> نستخدم الأمر <code>java</code> لتشغيل الملف المترجم.</li>
+        </ul>
+        <div class="examtrap">
+            <strong>فخ الامتحانات (Exam Trap):</strong>
+            لا تخلط بين <code>javac</code> (للترجمة/الكومبايل) و <code>java</code> (للتشغيل). وتذكر أن الامتداد الناتج هو <code>.class</code> وليس <code>.exe</code>.
+        </div>
+        
+        <h3>2. نقطة البداية (The main Method)</h3>
+        <p>أي برنامج جافا مستقل يبدأ تنفيذه من دالة الـ <code>main</code>.</p>
+        <ul>
+            <li><strong>الشكل الصحيح دائمًا:</strong> <code>public static void main(String[] args)</code></li>
+        </ul>
+        
+        <h3>3. النصوص (Strings)</h3>
+        <ul>
+            <li>في جافا، الـ <code>String</code> ليس نوع بيانات بدائي (Primitive)، بل هو <strong>كائن (Object/Class)</strong>.</li>
+            <li><strong>المقارنة:</strong>
+                <ul>
+                    <li><code>==</code> تقارن <strong>مكان التخزين في الذاكرة</strong> (هل هما نفس الكائن بالضبط في الـ Memory؟).</li>
+                    <li><code>.equals()</code> تقارن <strong>المحتوى/النص نفسه</strong> (وهي الطريقة الصحيحة لمقارنة النصوص).</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <h3>4. المصفوفات (Arrays)</h3>
+        <ul>
+            <li>لحجز مصفوفة من 5 أرقام صحيحة: <code>int[] arr = new int[5];</code></li>
+            <li>الفهرس (Index) يبدأ دائماً من <strong>0</strong>.</li>
+            <li>القيم الافتراضية للمصفوفة عند إنشائها (للأرقام) هي <strong>0</strong>.</li>
+        </ul>
+        
+        <h3>5. الحلقات التكرارية (Loops)</h3>
+        <ul>
+            <li><strong>for loop:</strong> للتكرار بعدد مرات معروف.</li>
+            <li><strong>for-each loop:</strong> صُممت خصيصاً للمرور على عناصر المصفوفات بسهولة: <code>for (String s : someStrings)</code></li>
+            <li><strong>while loop:</strong> تتكرر طالما الشرط صحيح. لعمل حلقة لا نهائية نكتب <code>while(true)</code>.</li>
+            <li><strong>do-while loop:</strong> الحلقة الوحيدة التي تُنفذ الكود <strong>مرة واحدة على الأقل</strong> قبل فحص الشرط. تنتهي دائمًا بفاصلة منقوطة <code>;</code>.</li>
+        </ul>
+        <div class="examtrap">
+            <strong>فخ الامتحانات (Exam Trap):</strong>
+            الكلمة <code>continue</code> تتخطى (Skip) الدورة الحالية وتنتقل للدورة التالية، بينما <code>break</code> تنهي الحلقة بالكامل.
+        </div>
+        
+        <h2>الوحدة الثانية: البرمجة كائنية التوجه (OOP Basics)</h2>
+        <h3>1. الفئة والكائن (Class vs. Object)</h3>
+        <ul>
+            <li><strong>Class:</strong> هو المخطط أو القالب (Blueprint).</li>
+            <li><strong>Object:</strong> هو نسخة حقيقية من هذا المخطط. يتم تخزين كل الكائنات في مكان يُسمى <strong>الـ Heap</strong>.</li>
+            <li><strong>الخصائص (State):</strong> يتم تمثيلها بواسطة المتغيرات (Instance Variables).</li>
+            <li><strong>الأفعال (Behavior):</strong> يتم تمثيلها بواسطة الدوال (Methods).</li>
+        </ul>
+        
+        <h3>2. الكلمة المفتاحية new والبناء (Constructors)</h3>
+        <ul>
+            <li>نستخدم <code>new</code> لإنشاء كائن جديد. مثال: <code>Ship s = new Ship();</code></li>
+            <li><strong>Constructor:</strong> دالة خاصة تُستدعى تلقائياً لحظة إنشاء الكائن.
+                <ul>
+                    <li><strong>قاعدة 1:</strong> يجب أن يكون اسمها <strong>مطابق تماماً لاسم الـ Class</strong>.</li>
+                    <li><strong>قاعدة 2:</strong> <strong>ليس لها نوع إرجاع (No return type)</strong>، ولا حتى <code>void</code>.</li>
+                </ul>
+            </li>
+            <li>إذا لم تكتب constructor، ستقوم جافا بإنشاء واحد افتراضي لك.</li>
+        </ul>
+        
+        <h3>3. الكلمة this</h3>
+        <p>تشير إلى <strong>الكائن الحالي (The current object)</strong>. تستخدم عادة داخل الـ Constructors للتفريق بين المتغيرات الخاصة بالكائن والمتغيرات الممررة.</p>
+        
+        <h3>4. التغليف (Encapsulation)</h3>
+        <ul>
+            <li>هو إخفاء البيانات (Hiding data).</li>
+            <li>يتم بوضع المتغيرات كـ <code>private</code>، واستخدام دوال <code>public</code> للوصول إليها (Getter و Setter).</li>
+        </ul>
+        <div class="examtrap">
+            <strong>فخ الامتحانات (Exam Trap):</strong>
+            ترك المتغيرات كـ <code>public</code> يعتبر ممارسة سيئة لأنه يكسر مبدأ الـ Encapsulation.
+        </div>
+        
+        <h2>الوحدة الثالثة: المفاهيم المتقدمة (Advanced OOP)</h2>
+        <h3>1. الوراثة (Inheritance)</h3>
+        <ul>
+            <li>الكلمة المفتاحية: <code>extends</code>.</li>
+            <li>لنداء constructor الأب نستخدم <code>super()</code>، ويجب أن تكون في <strong>السطر الأول</strong> من constructor الابن.</li>
+            <li><strong>الجافا لا تدعم الوراثة المتعددة</strong> (Single inheritance only)، ولكنها تتحايل على ذلك باستخدام الـ <strong>Interfaces</strong>.</li>
+        </ul>
+        
+        <h3>2. تعدد الأشكال (Polymorphism)</h3>
+        <ul>
+            <li><strong>Overloading (تحميل زائد):</strong> دوال بنفس الاسم في نفس الـ Class، ولكن <strong>ببارامترات مختلفة</strong>.</li>
+            <li><strong>Overriding (إعادة كتابة):</strong> الابن يعيد كتابة دالة ورثها من الأب بنفس الاسم ونفس البارامترات تماماً لتغيير سلوكها.</li>
+        </ul>
+        
+        <h3>3. التجريد (Abstraction)</h3>
+        <ul>
+            <li><strong>Abstract Class:</strong> فئة لا يمكن إنشاء كائن منها مباشرة.</li>
+            <li><strong>Interface:</strong> نستخدم معها الكلمة <code>implements</code>. لا يمكن استخدام <code>new</code> معها أبداً.</li>
+        </ul>
+        
+        <h3>4. المتغيرات والدوال الثابتة والنهائية (Static & Final)</h3>
+        <ul>
+            <li><strong>static:</strong> المتغير أو الدالة تتم مشاركتها بين جميع الكائنات (Shared across all objects).</li>
+            <li><strong>final:</strong> للمتغيرات (لا يمكن تغيير قيمته)، للـ Classes (لا يمكن الوراثة منه).</li>
+        </ul>
+        
+        <h2>الوحدة الرابعة: واجهات المستخدم (Swing GUI)</h2>
+        <ul>
+            <li><strong>JFrame</strong>: النافذة الرئيسية.</li>
+            <li><strong>JPanel</strong>: حاوية لتجميع المكونات معاً.</li>
+            <li><strong>JLabel</strong>: لعرض نص أو صورة غير قابلة للتعديل.</li>
+            <li><strong>JButton</strong>: زر قابل للضغط.</li>
+            <li><strong>JRadioButton</strong>: أزرار دائرية، تسمح باختيار <strong>عنصر واحد فقط</strong>.</li>
+            <li><strong>JCheckBox</strong>: صندوق اختيار يسمح بتحديد عدة خيارات معاً.</li>
+            <li><strong>JComboBox</strong>: قائمة منسدلة.</li>
+        </ul>
+        
+        <h2>الوحدة الخامسة: الرسم الثنائي الأبعاد (Java 2D Graphics)</h2>
+        <ul>
+            <li>نقطة الأصل <code>(0,0)</code> توجد في <strong>الزاوية العلوية اليسرى (Top-Left)</strong>. محور Y يزداد <strong>للأسفل</strong>.</li>
+            <li>الدالة المسؤولة عن الرسم تلقائياً هي <code>paint(Graphics g)</code>. لإجبار الشاشة على التحديث نستخدم <code>repaint()</code>.</li>
+            <li>للحصول على الميزات المتقدمة، يجب عمل (Casting) إلى <code>Graphics2D</code>.</li>
+            <li>دوال المسار <code>GeneralPath</code>: <code>moveTo()</code> لنقل النقطة، و <code>lineTo()</code> لرسم الخط.</li>
+        </ul>
+        
+        <div class="cheatbox">
+            <h3>الخلاصة المجمعة (The Ultimate Cheat Sheet)</h3>
+            <ul>
+                <li><strong>Compile:</strong> <code>javac</code> &rarr; <strong>Run:</strong> <code>java</code></li>
+                <li><strong>Strings:</strong> <code>==</code> (Memory) | <code>.equals()</code> (Content)</li>
+                <li><strong>Arrays index:</strong> Starts at 0</li>
+                <li><strong>do-while:</strong> Runs at least once.</li>
+                <li><strong>Constructor:</strong> Same name as class, <strong>NO</strong> return type.</li>
+                <li><strong>Inheritance:</strong> <code>extends</code> (Single only) | <strong>Interface:</strong> <code>implements</code></li>
+                <li><strong>Overload:</strong> Same name, Diff params | <strong>Override:</strong> Same name, Same params</li>
+                <li><strong>static:</strong> Shared across all objects</li>
+                <li><strong>Origin (0,0):</strong> Top-Left, Y increases downwards.</li>
+                <li><strong>RGB range:</strong> 0 to 255</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div id="mcqs" class="section">
+        <div class="score-bar" id="scoreBar">
+            <span class="stats">النتيجة: <span id="currentScore">0</span> / <span id="totalAttempted">0</span></span>
+            <span class="progress-info">إجمالي الأسئلة: <span id="totalPossibleCount">0</span></span>
+        </div>
+        <h3 class="section-title">Section 1: Basic Java Syntax</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">1. What is the correct signature for the main method in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q1"> A. public void main(String[] args)</label>
+                <label class="op"><input type="radio" name="q1"> B. public static void main(String args)</label>
+                <label class="op" data-correct="true"><input type="radio" name="q1"> C. public static void main(String[] args)</label>
+                <label class="op"><input type="radio" name="q1"> D. static public void main()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">2. Which command is used to compile a Java program?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q2"> A. java</label>
+                <label class="op" data-correct="true"><input type="radio" name="q2"> B. javac</label>
+                <label class="op"><input type="radio" name="q2"> C. compile</label>
+                <label class="op"><input type="radio" name="q2"> D. javarun</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">3. What is the extension of a compiled Java file?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q3"> A. .java</label>
+                <label class="op" data-correct="true"><input type="radio" name="q3"> B. .class</label>
+                <label class="op"><input type="radio" name="q3"> C. .exe</label>
+                <label class="op"><input type="radio" name="q3"> D. .txt</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">4. Which command is used to execute a compiled Java program?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q4"> A. java</label>
+                <label class="op"><input type="radio" name="q4"> B. javac</label>
+                <label class="op"><input type="radio" name="q4"> C. run</label>
+                <label class="op"><input type="radio" name="q4"> D. execute</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">5. In Java, what type of entity is a String?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q5"> A. A primitive data type</label>
+                <label class="op"><input type="radio" name="q5"> B. An array of chars</label>
+                <label class="op" data-correct="true"><input type="radio" name="q5"> C. An Object (Class)</label>
+                <label class="op"><input type="radio" name="q5"> D. A variable</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">6. Which of the following is the CORRECT way to compare the contents of two Strings?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q6"> A. string1 == string2</label>
+                <label class="op"><input type="radio" name="q6"> B. string1 = string2</label>
+                <label class="op" data-correct="true"><input type="radio" name="q6"> C. string1.equals(string2)</label>
+                <label class="op"><input type="radio" name="q6"> D. string1.match(string2)</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">7. What does the == operator check when used with Strings?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q7"> A. If they have the same length</label>
+                <label class="op"><input type="radio" name="q7"> B. If they contain the same characters</label>
+                <label class="op" data-correct="true"><input type="radio" name="q7"> C. If they are the exact same object in memory</label>
+                <label class="op"><input type="radio" name="q7"> D. If they are both properly initialized</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">8. Which loop is specifically designed to easily iterate through an entire array or collection?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q8"> A. while loop</label>
+                <label class="op"><input type="radio" name="q8"> B. do-while loop</label>
+                <label class="op"><input type="radio" name="q8"> C. for loop</label>
+                <label class="op" data-correct="true"><input type="radio" name="q8"> D. for-each loop</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">9. What is the correct syntax for a for-each loop in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q9"> A. for (int i=0; i&lt;array.length; i++)</label>
+                <label class="op" data-correct="true"><input type="radio" name="q9"> B. for (String s : someStrings)</label>
+                <label class="op"><input type="radio" name="q9"> C. foreach (String s in someStrings)</label>
+                <label class="op"><input type="radio" name="q9"> D. for (String s; someStrings)</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">10. How do you allocate an array of 5 integers in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q10"> A. int[] arr = new int(5);</label>
+                <label class="op"><input type="radio" name="q10"> B. int arr[] = int[5];</label>
+                <label class="op" data-correct="true"><input type="radio" name="q10"> C. int[] arr = new int[5];</label>
+                <label class="op"><input type="radio" name="q10"> D. int arr = new int[5];</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">11. What is the index of the first element in a Java array?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q11"> A. 1</label>
+                <label class="op" data-correct="true"><input type="radio" name="q11"> B. 0</label>
+                <label class="op"><input type="radio" name="q11"> C. -1</label>
+                <label class="op"><input type="radio" name="q11"> D. Depends on the array size</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">12. Which statement prints text to the console and moves to a new line?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q12"> A. System.print()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q12"> B. System.out.println()</label>
+                <label class="op"><input type="radio" name="q12"> C. Console.writeline()</label>
+                <label class="op"><input type="radio" name="q12"> D. System.out.print()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">13. Where do standalone Java applications begin execution?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q13"> A. In the first line of the file</label>
+                <label class="op"><input type="radio" name="q13"> B. In the constructor</label>
+                <label class="op" data-correct="true"><input type="radio" name="q13"> C. In the main method</label>
+                <label class="op"><input type="radio" name="q13"> D. In the init method</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">14. Can you allocate an array and initialize its values in one step?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q14"> A. Yes, e.g., int[] primes = {2, 3, 5};</label>
+                <label class="op"><input type="radio" name="q14"> B. No, it must be done in two steps</label>
+                <label class="op"><input type="radio" name="q14"> C. Yes, e.g., int[] primes = new {2, 3, 5};</label>
+                <label class="op"><input type="radio" name="q14"> D. No, arrays cannot be initialized at creation</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">15. Which shortcut in Eclipse can automatically generate the print statement?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q15"> A. printout</label>
+                <label class="op" data-correct="true"><input type="radio" name="q15"> B. sysout</label>
+                <label class="op"><input type="radio" name="q15"> C. console</label>
+                <label class="op"><input type="radio" name="q15"> D. sout</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">16. Which shortcut in Eclipse can automatically generate the main method?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q16"> A. main + Ctrl-Space</label>
+                <label class="op"><input type="radio" name="q16"> B. start + Ctrl-Space</label>
+                <label class="op"><input type="radio" name="q16"> C. init + Ctrl-Space</label>
+                <label class="op"><input type="radio" name="q16"> D. run + Ctrl-Space</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">17. What is the standard naming convention for Java classes?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q17"> A. camelCase</label>
+                <label class="op"><input type="radio" name="q17"> B. lowercase</label>
+                <label class="op" data-correct="true"><input type="radio" name="q17"> C. PascalCase (Start with Uppercase)</label>
+                <label class="op"><input type="radio" name="q17"> D. UPPERCASE</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">18. What is the standard naming convention for Java methods and variables?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q18"> A. PascalCase</label>
+                <label class="op"><input type="radio" name="q18"> B. lowercase</label>
+                <label class="op" data-correct="true"><input type="radio" name="q18"> C. camelCase (Start with lowercase)</label>
+                <label class="op"><input type="radio" name="q18"> D. UPPERCASE</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">19. If a class is named Student, what must the file name be?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q19"> A. student.java</label>
+                <label class="op"><input type="radio" name="q19"> B. Student.class</label>
+                <label class="op"><input type="radio" name="q19"> C. Student.txt</label>
+                <label class="op" data-correct="true"><input type="radio" name="q19"> D. Student.java</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">20. How do you read simple input from the command window?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q20"> A. Using the Scanner class</label>
+                <label class="op"><input type="radio" name="q20"> B. Using the Printer class</label>
+                <label class="op"><input type="radio" name="q20"> C. Using System.out</label>
+                <label class="op"><input type="radio" name="q20"> D. Using String.read()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">21. Which package is typically used by default if none is specified?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q21"> A. (default package)</label>
+                <label class="op"><input type="radio" name="q21"> B. java.lang</label>
+                <label class="op"><input type="radio" name="q21"> C. java.util</label>
+                <label class="op"><input type="radio" name="q21"> D. java.io</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">22. What is System.out.print used for?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q22"> A. Printing without a newline</label>
+                <label class="op"><input type="radio" name="q22"> B. Printing with a newline</label>
+                <label class="op"><input type="radio" name="q22"> C. Formatting text</label>
+                <label class="op"><input type="radio" name="q22"> D. Reading input</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">23. Which is NOT a valid Java loop?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q23"> A. for</label>
+                <label class="op"><input type="radio" name="q23"> B. while</label>
+                <label class="op"><input type="radio" name="q23"> C. do-while</label>
+                <label class="op" data-correct="true"><input type="radio" name="q23"> D. repeat-until</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">24. When creating an array using new int[5], what is the default value of the elements?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q24"> A. null</label>
+                <label class="op"><input type="radio" name="q24"> B. 1</label>
+                <label class="op" data-correct="true"><input type="radio" name="q24"> C. 0</label>
+                <label class="op"><input type="radio" name="q24"> D. Undefined</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">25. Are loops and conditional statements in Java similar to C/C++?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q25"> A. Yes, heavily similar</label>
+                <label class="op"><input type="radio" name="q25"> B. No, completely different</label>
+                <label class="op"><input type="radio" name="q25"> C. Only the for loop is similar</label>
+                <label class="op"><input type="radio" name="q25"> D. Only the while loop is similar</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 2: Java OOP Basics</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">26. What does 'Class' mean in Object-Oriented Programming?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q26"> A. A particular item</label>
+                <label class="op" data-correct="true"><input type="radio" name="q26"> B. A category or blueprint of things</label>
+                <label class="op"><input type="radio" name="q26"> C. A specific function</label>
+                <label class="op"><input type="radio" name="q26"> D. A reserved keyword</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">27. What is an 'Object' in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q27"> A. A blueprint</label>
+                <label class="op"><input type="radio" name="q27"> B. A primitive type</label>
+                <label class="op" data-correct="true"><input type="radio" name="q27"> C. An instance of a class</label>
+                <label class="op"><input type="radio" name="q27"> D. A specific method</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">28. What is another term for 'Instance Variables'?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q28"> A. Methods</label>
+                <label class="op" data-correct="true"><input type="radio" name="q28"> B. State</label>
+                <label class="op"><input type="radio" name="q28"> C. Behaviors</label>
+                <label class="op"><input type="radio" name="q28"> D. Constructors</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">29. What do Methods represent in a class?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q29"> A. The state of the object</label>
+                <label class="op"><input type="radio" name="q29"> B. The blueprint</label>
+                <label class="op" data-correct="true"><input type="radio" name="q29"> C. The behavior or actions</label>
+                <label class="op"><input type="radio" name="q29"> D. The memory location</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">30. Where are all objects allocated in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q30"> A. On the stack</label>
+                <label class="op"><input type="radio" name="q30"> B. In the CPU cache</label>
+                <label class="op" data-correct="true"><input type="radio" name="q30"> C. On the heap</label>
+                <label class="op"><input type="radio" name="q30"> D. In the hard drive</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">31. Which topmost class is the ancestor for all classes in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q31"> A. Main</label>
+                <label class="op"><input type="radio" name="q31"> B. Class</label>
+                <label class="op" data-correct="true"><input type="radio" name="q31"> C. Object</label>
+                <label class="op"><input type="radio" name="q31"> D. Super</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">32. Does Java support multiple inheritance?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q32"> A. Yes, completely</label>
+                <label class="op" data-correct="true"><input type="radio" name="q32"> B. No, single inheritance only</label>
+                <label class="op"><input type="radio" name="q32"> C. Yes, but only for abstract classes</label>
+                <label class="op"><input type="radio" name="q32"> D. Yes, but only for three classes max</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">33. What keyword is used to create a new object?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q33"> A. create</label>
+                <label class="op"><input type="radio" name="q33"> B. make</label>
+                <label class="op" data-correct="true"><input type="radio" name="q33"> C. new</label>
+                <label class="op"><input type="radio" name="q33"> D. instance</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">34. What is a Constructor?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q34"> A. A method used to destroy objects</label>
+                <label class="op" data-correct="true"><input type="radio" name="q34"> B. A special method called when an object is created</label>
+                <label class="op"><input type="radio" name="q34"> C. A variable that holds memory</label>
+                <label class="op"><input type="radio" name="q34"> D. A type of loop</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">35. What MUST be true about a Constructor's name?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q35"> A. It must start with a lowercase letter</label>
+                <label class="op"><input type="radio" name="q35"> B. It must include the word "new"</label>
+                <label class="op" data-correct="true"><input type="radio" name="q35"> C. It must match the class name exactly</label>
+                <label class="op"><input type="radio" name="q35"> D. It must be named "init"</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">36. What is the return type of a Constructor?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q36"> A. void</label>
+                <label class="op"><input type="radio" name="q36"> B. int</label>
+                <label class="op"><input type="radio" name="q36"> C. The class type</label>
+                <label class="op" data-correct="true"><input type="radio" name="q36"> D. It has no return type</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">37. What does the this keyword refer to?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q37"> A. The parent class</label>
+                <label class="op" data-correct="true"><input type="radio" name="q37"> B. The current object</label>
+                <label class="op"><input type="radio" name="q37"> C. The main method</label>
+                <label class="op"><input type="radio" name="q37"> D. The next object in memory</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">38. Why is this frequently used in constructors?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q38"> A. To create a new object</label>
+                <label class="op"><input type="radio" name="q38"> B. To call the main method</label>
+                <label class="op" data-correct="true"><input type="radio" name="q38"> C. To distinguish instance variables from parameters</label>
+                <label class="op"><input type="radio" name="q38"> D. To destroy the object</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">39. Are user-defined classes treated like built-in types in Java?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q39"> A. Yes</label>
+                <label class="op"><input type="radio" name="q39"> B. No</label>
+                <label class="op"><input type="radio" name="q39"> C. Only if they are abstract</label>
+                <label class="op"><input type="radio" name="q39"> D. Only if they contain numbers</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">40. Is it always safe to return objects from methods in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q40"> A. No, they might be deleted</label>
+                <label class="op" data-correct="true"><input type="radio" name="q40"> B. Yes, because they are allocated on the heap</label>
+                <label class="op"><input type="radio" name="q40"> C. Only if they are primitive types</label>
+                <label class="op"><input type="radio" name="q40"> D. Only if they are strings</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">41. Which feature determines the behavior of Java methods at run-time?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q41"> A. Compile-time typing</label>
+                <label class="op"><input type="radio" name="q41"> B. Static binding</label>
+                <label class="op" data-correct="true"><input type="radio" name="q41"> C. Virtual function behavior</label>
+                <label class="op"><input type="radio" name="q41"> D. Manual memory management</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">42. If a class Car has a variable speed, what is speed called?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q42"> A. A local variable</label>
+                <label class="op"><input type="radio" name="q42"> B. A parameter</label>
+                <label class="op" data-correct="true"><input type="radio" name="q42"> C. An instance variable</label>
+                <label class="op"><input type="radio" name="q42"> D. A method</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">43. If you do not write a constructor, what does Java do?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q43"> A. Throws a compile error</label>
+                <label class="op" data-correct="true"><input type="radio" name="q43"> B. Creates a default constructor automatically</label>
+                <label class="op"><input type="radio" name="q43"> C. Returns null</label>
+                <label class="op"><input type="radio" name="q43"> D. Forces you to write one</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">44. Can a class be used as a return type for a method?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q44"> A. Yes</label>
+                <label class="op"><input type="radio" name="q44"> B. No</label>
+                <label class="op"><input type="radio" name="q44"> C. Only if it is the Object class</label>
+                <label class="op"><input type="radio" name="q44"> D. Only if it is a String</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">45. What happens to objects when they are no longer referenced in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q45"> A. They stay in memory forever</label>
+                <label class="op"><input type="radio" name="q45"> B. The program crashes</label>
+                <label class="op" data-correct="true"><input type="radio" name="q45"> C. They are automatically garbage collected</label>
+                <label class="op"><input type="radio" name="q45"> D. You must manually delete them</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">46. Which is the correct way to instantiate an object of class Ship?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q46"> A. Ship s = Ship();</label>
+                <label class="op" data-correct="true"><input type="radio" name="q46"> B. Ship s = new Ship();</label>
+                <label class="op"><input type="radio" name="q46"> C. new Ship s;</label>
+                <label class="op"><input type="radio" name="q46"> D. Ship s = create Ship();</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">47. What is the standard accessibility for instance variables to ensure good practice?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q47"> A. public</label>
+                <label class="op"><input type="radio" name="q47"> B. protected</label>
+                <label class="op" data-correct="true"><input type="radio" name="q47"> C. private</label>
+                <label class="op"><input type="radio" name="q47"> D. default</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">48. If an instance variable is private, how do we access it?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q48"> A. We cannot access it at all</label>
+                <label class="op"><input type="radio" name="q48"> B. Using the this keyword</label>
+                <label class="op" data-correct="true"><input type="radio" name="q48"> C. Using public getter and setter methods</label>
+                <label class="op"><input type="radio" name="q48"> D. By making the class public</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">49. What is a local variable?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q49"> A. A variable defined inside a method</label>
+                <label class="op"><input type="radio" name="q49"> B. A variable defined inside a class but outside methods</label>
+                <label class="op"><input type="radio" name="q49"> C. A variable shared by all classes</label>
+                <label class="op"><input type="radio" name="q49"> D. A constant</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">50. In the statement String s = "Hello";, what is s?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q50"> A. A class</label>
+                <label class="op"><input type="radio" name="q50"> B. A primitive</label>
+                <label class="op" data-correct="true"><input type="radio" name="q50"> C. An object reference</label>
+                <label class="op"><input type="radio" name="q50"> D. A method</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 3: Advanced OOP Concepts</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">51. What is Method Overloading?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q51"> A. Methods with the same name but different parameters</label>
+                <label class="op"><input type="radio" name="q51"> B. Methods with different names but same parameters</label>
+                <label class="op"><input type="radio" name="q51"> C. Overriding a parent method</label>
+                <label class="op"><input type="radio" name="q51"> D. Writing too much code in one method</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">52. Which of the following differentiates overloaded methods?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q52"> A. Return type</label>
+                <label class="op" data-correct="true"><input type="radio" name="q52"> B. Number or type of arguments (parameters)</label>
+                <label class="op"><input type="radio" name="q52"> C. Access modifier</label>
+                <label class="op"><input type="radio" name="q52"> D. Exception list</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">53. What is Encapsulation?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q53"> A. Making all methods public</label>
+                <label class="op"><input type="radio" name="q53"> B. Inheriting from multiple classes</label>
+                <label class="op" data-correct="true"><input type="radio" name="q53"> C. Hiding data by making instance variables private</label>
+                <label class="op"><input type="radio" name="q53"> D. Overloading constructors</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">54. What keyword is used to implement Inheritance?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q54"> A. implements</label>
+                <label class="op"><input type="radio" name="q54"> B. inherits</label>
+                <label class="op" data-correct="true"><input type="radio" name="q54"> C. extends</label>
+                <label class="op"><input type="radio" name="q54"> D. super</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">55. What is the purpose of Inheritance?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q55"> A. To hide data</label>
+                <label class="op"><input type="radio" name="q55"> B. To create multiple main methods</label>
+                <label class="op" data-correct="true"><input type="radio" name="q55"> C. To inherit properties and methods from a parent class</label>
+                <label class="op"><input type="radio" name="q55"> D. To overload methods</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">56. What is a Subclass?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q56"> A. The parent class</label>
+                <label class="op" data-correct="true"><input type="radio" name="q56"> B. The child class that inherits from another</label>
+                <label class="op"><input type="radio" name="q56"> C. An abstract class</label>
+                <label class="op"><input type="radio" name="q56"> D. An interface</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">57. What keyword is used to call a parent class's constructor?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q57"> A. parent()</label>
+                <label class="op"><input type="radio" name="q57"> B. base()</label>
+                <label class="op"><input type="radio" name="q57"> C. this()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q57"> D. super()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">58. Where must super() be placed in a child constructor?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q58"> A. Anywhere</label>
+                <label class="op"><input type="radio" name="q58"> B. As the last line</label>
+                <label class="op" data-correct="true"><input type="radio" name="q58"> C. As the first line</label>
+                <label class="op"><input type="radio" name="q58"> D. Outside the constructor</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">59. What is an Abstract Class?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q59"> A. A class that cannot be instantiated directly</label>
+                <label class="op"><input type="radio" name="q59"> B. A class with no methods</label>
+                <label class="op"><input type="radio" name="q59"> C. A class that can inherit from multiple parents</label>
+                <label class="op"><input type="radio" name="q59"> D. A class that only contains private variables</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">60. Can an Abstract Class contain abstract methods?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q60"> A. Yes, it is the only class that can</label>
+                <label class="op"><input type="radio" name="q60"> B. No, only interfaces can</label>
+                <label class="op"><input type="radio" name="q60"> C. Yes, but they must have bodies</label>
+                <label class="op"><input type="radio" name="q60"> D. No, they are forbidden</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">61. What happens if a child class inherits an abstract method?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q61"> A. It must override and implement it</label>
+                <label class="op"><input type="radio" name="q61"> B. It can ignore it</label>
+                <label class="op"><input type="radio" name="q61"> C. It throws an error</label>
+                <label class="op"><input type="radio" name="q61"> D. It becomes an interface</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">62. How does Java bypass the single-inheritance limit?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q62"> A. By using abstract classes</label>
+                <label class="op" data-correct="true"><input type="radio" name="q62"> B. By using Interfaces</label>
+                <label class="op"><input type="radio" name="q62"> C. By using the super keyword</label>
+                <label class="op"><input type="radio" name="q62"> D. By using overloading</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">63. What keyword is used when a class uses an Interface?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q63"> A. extends</label>
+                <label class="op" data-correct="true"><input type="radio" name="q63"> B. implements</label>
+                <label class="op"><input type="radio" name="q63"> C. uses</label>
+                <label class="op"><input type="radio" name="q63"> D. interfaces</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">64. Which visibility modifier makes a member accessible from anywhere?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q64"> A. private</label>
+                <label class="op"><input type="radio" name="q64"> B. protected</label>
+                <label class="op" data-correct="true"><input type="radio" name="q64"> C. public</label>
+                <label class="op"><input type="radio" name="q64"> D. default</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">65. Which visibility modifier makes a member accessible ONLY within the same class?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q65"> A. private</label>
+                <label class="op"><input type="radio" name="q65"> B. protected</label>
+                <label class="op"><input type="radio" name="q65"> C. public</label>
+                <label class="op"><input type="radio" name="q65"> D. default</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">66. Which visibility modifier makes a member accessible to subclasses and classes in the same package?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q66"> A. private</label>
+                <label class="op" data-correct="true"><input type="radio" name="q66"> B. protected</label>
+                <label class="op"><input type="radio" name="q66"> C. public</label>
+                <label class="op"><input type="radio" name="q66"> D. default</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">67. What is the visibility if no modifier is specified (default)?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q67"> A. Accessible everywhere</label>
+                <label class="op"><input type="radio" name="q67"> B. Accessible only within the same class</label>
+                <label class="op" data-correct="true"><input type="radio" name="q67"> C. Accessible only within the same package</label>
+                <label class="op"><input type="radio" name="q67"> D. Accessible to subclasses only</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">68. Why is making instance variables public considered bad practice?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q68"> A. It slows down the program</label>
+                <label class="op" data-correct="true"><input type="radio" name="q68"> B. It violates encapsulation</label>
+                <label class="op"><input type="radio" name="q68"> C. It causes memory leaks</label>
+                <label class="op"><input type="radio" name="q68"> D. It prevents inheritance</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">69. What is Method Overriding?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q69"> A. Same name, different parameters</label>
+                <label class="op" data-correct="true"><input type="radio" name="q69"> B. Same name, same parameters in child class</label>
+                <label class="op"><input type="radio" name="q69"> C. Having two constructors</label>
+                <label class="op"><input type="radio" name="q69"> D. Using the this keyword</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">70. Can you instantiate an Interface using new?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q70"> A. Yes, always</label>
+                <label class="op" data-correct="true"><input type="radio" name="q70"> B. No, never</label>
+                <label class="op"><input type="radio" name="q70"> C. Only if it has no methods</label>
+                <label class="op"><input type="radio" name="q70"> D. Only if you cast it</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">71. What is a Getter method used for?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q71"> A. To change a private variable</label>
+                <label class="op" data-correct="true"><input type="radio" name="q71"> B. To retrieve the value of a private variable</label>
+                <label class="op"><input type="radio" name="q71"> C. To create an object</label>
+                <label class="op"><input type="radio" name="q71"> D. To overload a method</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">72. What is a Setter method used for?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q72"> A. To retrieve a value</label>
+                <label class="op" data-correct="true"><input type="radio" name="q72"> B. To securely update the value of a private variable</label>
+                <label class="op"><input type="radio" name="q72"> C. To delete an object</label>
+                <label class="op"><input type="radio" name="q72"> D. To print to console</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">73. In public class Car extends Vehicle, which is the superclass?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q73"> A. public</label>
+                <label class="op"><input type="radio" name="q73"> B. Car</label>
+                <label class="op"><input type="radio" name="q73"> C. extends</label>
+                <label class="op" data-correct="true"><input type="radio" name="q73"> D. Vehicle</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">74. Can a subclass add its own unique methods besides the inherited ones?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q74"> A. Yes</label>
+                <label class="op"><input type="radio" name="q74"> B. No</label>
+                <label class="op"><input type="radio" name="q74"> C. Only if the parent is abstract</label>
+                <label class="op"><input type="radio" name="q74"> D. Only if the parent allows it</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">75. What is the "Effective Java" book recommended for?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q75"> A. Learning basic syntax</label>
+                <label class="op" data-correct="true"><input type="radio" name="q75"> B. Learning OOP best practices</label>
+                <label class="op"><input type="radio" name="q75"> C. Learning HTML</label>
+                <label class="op"><input type="radio" name="q75"> D. Learning C++</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 4: Graphics & Java 2D</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">76. In the Java coordinate system, where is the origin point (0,0)?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q76"> A. Center of the screen</label>
+                <label class="op"><input type="radio" name="q76"> B. Bottom-Left corner</label>
+                <label class="op" data-correct="true"><input type="radio" name="q76"> C. Top-Left corner</label>
+                <label class="op"><input type="radio" name="q76"> D. Top-Right corner</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">77. In which direction does the Y-axis increase in Java graphics?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q77"> A. Upwards</label>
+                <label class="op" data-correct="true"><input type="radio" name="q77"> B. Downwards</label>
+                <label class="op"><input type="radio" name="q77"> C. To the right</label>
+                <label class="op"><input type="radio" name="q77"> D. To the left</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">78. What unit is used to measure coordinates in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q78"> A. Centimeters</label>
+                <label class="op"><input type="radio" name="q78"> B. Inches</label>
+                <label class="op"><input type="radio" name="q78"> C. Percentages</label>
+                <label class="op" data-correct="true"><input type="radio" name="q78"> D. Pixels</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">79. Which method is automatically called to draw graphics on a component?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q79"> A. draw()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q79"> B. paint(Graphics g)</label>
+                <label class="op"><input type="radio" name="q79"> C. render()</label>
+                <label class="op"><input type="radio" name="q79"> D. update()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">80. Which class manages the graphics context?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q80"> A. Screen</label>
+                <label class="op"><input type="radio" name="q80"> B. Color</label>
+                <label class="op" data-correct="true"><input type="radio" name="q80"> C. Graphics</label>
+                <label class="op"><input type="radio" name="q80"> D. Paint</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">81. Can the Graphics class be instantiated directly using new?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q81"> A. Yes</label>
+                <label class="op" data-correct="true"><input type="radio" name="q81"> B. No, it is abstract</label>
+                <label class="op"><input type="radio" name="q81"> C. Only in 2D mode</label>
+                <label class="op"><input type="radio" name="q81"> D. Only for colors</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">82. Which method is used to manually request a redraw of the screen?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q82"> A. redraw()</label>
+                <label class="op"><input type="radio" name="q82"> B. paint()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q82"> C. repaint()</label>
+                <label class="op"><input type="radio" name="q82"> D. refresh()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">83. Which class handles colors in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q83"> A. Paint</label>
+                <label class="op"><input type="radio" name="q83"> B. RGB</label>
+                <label class="op"><input type="radio" name="q83"> C. GraphicsColor</label>
+                <label class="op" data-correct="true"><input type="radio" name="q83"> D. Color</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">84. What are the three components used to create a custom Color?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q84"> A. Hue, Saturation, Brightness</label>
+                <label class="op"><input type="radio" name="q84"> B. Cyan, Magenta, Yellow</label>
+                <label class="op" data-correct="true"><input type="radio" name="q84"> C. Red, Green, Blue (RGB)</label>
+                <label class="op"><input type="radio" name="q84"> D. Black, White, Gray</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">85. What is the valid range for RGB values in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q85"> A. 0 to 100</label>
+                <label class="op" data-correct="true"><input type="radio" name="q85"> B. 0 to 255</label>
+                <label class="op"><input type="radio" name="q85"> C. -128 to 127</label>
+                <label class="op"><input type="radio" name="q85"> D. 1 to 10</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">86. How do you set the drawing color to Red?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q86"> A. g.setColor(Color.red);</label>
+                <label class="op"><input type="radio" name="q86"> B. g.setRed();</label>
+                <label class="op"><input type="radio" name="q86"> C. g.color = red;</label>
+                <label class="op"><input type="radio" name="q86"> D. g.changeColor("red");</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">87. Which method draws a straight line?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q87"> A. g.line()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q87"> B. g.drawLine()</label>
+                <label class="op"><input type="radio" name="q87"> C. g.makeLine()</label>
+                <label class="op"><input type="radio" name="q87"> D. g.strokeLine()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">88. Which method draws an outlined rectangle?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q88"> A. g.rect()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q88"> B. g.drawRect()</label>
+                <label class="op"><input type="radio" name="q88"> C. g.fillRect()</label>
+                <label class="op"><input type="radio" name="q88"> D. g.outlineRect()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">89. Which method draws a rectangle completely filled with color?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q89"> A. g.paintRect()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q89"> B. g.fillRect()</label>
+                <label class="op"><input type="radio" name="q89"> C. g.drawRect()</label>
+                <label class="op"><input type="radio" name="q89"> D. g.solidRect()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">90. Which method draws an oval or circle?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q90"> A. g.drawCircle()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q90"> B. g.drawOval()</label>
+                <label class="op"><input type="radio" name="q90"> C. g.drawRound()</label>
+                <label class="op"><input type="radio" name="q90"> D. g.drawArc()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">91. Which class handles text styling (Name, Style, Size)?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q91"> A. Text</label>
+                <label class="op"><input type="radio" name="q91"> B. String</label>
+                <label class="op"><input type="radio" name="q91"> C. Typography</label>
+                <label class="op" data-correct="true"><input type="radio" name="q91"> D. Font</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">92. How do you apply a font to the graphics context?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q92"> A. g.setFont(new Font(...))</label>
+                <label class="op"><input type="radio" name="q92"> B. g.changeFont(...)</label>
+                <label class="op"><input type="radio" name="q92"> C. g.textStyle(...)</label>
+                <label class="op"><input type="radio" name="q92"> D. g.font = ...</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">93. What does the Java 2D API provide?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q93"> A. 3D graphics</label>
+                <label class="op"><input type="radio" name="q93"> B. Audio playback</label>
+                <label class="op" data-correct="true"><input type="radio" name="q93"> C. More sophisticated 2D graphics capabilities</label>
+                <label class="op"><input type="radio" name="q93"> D. Database connections</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">94. How do you access Java 2D capabilities inside the paint method?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q94"> A. By importing java.3d</label>
+                <label class="op" data-correct="true"><input type="radio" name="q94"> B. By casting Graphics to Graphics2D</label>
+                <label class="op"><input type="radio" name="q94"> C. By creating a new Window</label>
+                <label class="op"><input type="radio" name="q94"> D. By using the super class</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">95. What is the correct syntax for casting to Graphics2D?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q95"> A. Graphics2D g2d = (Graphics2D) g;</label>
+                <label class="op"><input type="radio" name="q95"> B. Graphics2D g2d = new Graphics2D();</label>
+                <label class="op"><input type="radio" name="q95"> C. Graphics2D g2d = g.to2D();</label>
+                <label class="op"><input type="radio" name="q95"> D. Graphics2D g2d = Graphics.get2D();</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">96. Which class allows you to draw complex shapes with straight lines and curves?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q96"> A. ComplexShape</label>
+                <label class="op" data-correct="true"><input type="radio" name="q96"> B. GeneralPath</label>
+                <label class="op"><input type="radio" name="q96"> C. Polygon</label>
+                <label class="op"><input type="radio" name="q96"> D. CustomDraw</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">97. Which method of GeneralPath moves the starting point without drawing a line?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q97"> A. moveTo()</label>
+                <label class="op"><input type="radio" name="q97"> B. lineTo()</label>
+                <label class="op"><input type="radio" name="q97"> C. skipTo()</label>
+                <label class="op"><input type="radio" name="q97"> D. startAt()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">98. Which method of GeneralPath draws a line from the current point to a new point?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q98"> A. drawLine()</label>
+                <label class="op"><input type="radio" name="q98"> B. moveTo()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q98"> C. lineTo()</label>
+                <label class="op"><input type="radio" name="q98"> D. strokeTo()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">99. What does g2d.setStroke(new BasicStroke(10.0f)) do?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q99"> A. Changes the font size</label>
+                <label class="op" data-correct="true"><input type="radio" name="q99"> B. Changes the thickness of the drawn lines</label>
+                <label class="op"><input type="radio" name="q99"> C. Changes the color</label>
+                <label class="op"><input type="radio" name="q99"> D. Rotates the shape</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">100. If you want to draw a Polygon, which is a suitable method?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q100"> A. g.drawPoly()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q100"> B. g.drawPolygon()</label>
+                <label class="op"><input type="radio" name="q100"> C. g.makeShape()</label>
+                <label class="op"><input type="radio" name="q100"> D. g.fillPath()</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 5: Extra Practice - Syntax & Math</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">101. What operator is used for String concatenation in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q101"> A. &</label>
+                <label class="op"><input type="radio" name="q101"> B. .</label>
+                <label class="op"><input type="radio" name="q101"> C. ,</label>
+                <label class="op" data-correct="true"><input type="radio" name="q101"> D. +</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">102. Which method converts a String to an integer in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q102"> A. Integer.convert()</label>
+                <label class="op"><input type="radio" name="q102"> B. Integer.toInt()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q102"> C. Integer.parseInt()</label>
+                <label class="op"><input type="radio" name="q102"> D. Integer.valueOf()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">103. In Eclipse, which shortcut inserts System.out.println()?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q103"> A. print + Ctrl-Space</label>
+                <label class="op" data-correct="true"><input type="radio" name="q103"> B. sysout + Ctrl-Space</label>
+                <label class="op"><input type="radio" name="q103"> C. println + Ctrl-Space</label>
+                <label class="op"><input type="radio" name="q103"> D. out + Ctrl-Space</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">104. Which method checks if a String starts with a given prefix?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q104"> A. beginsWith()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q104"> B. startsWith()</label>
+                <label class="op"><input type="radio" name="q104"> C. hasPrefix()</label>
+                <label class="op"><input type="radio" name="q104"> D. prefixOf()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">105. What does the ! operator do in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q105"> A. Bitwise NOT</label>
+                <label class="op" data-correct="true"><input type="radio" name="q105"> B. Logical negation</label>
+                <label class="op"><input type="radio" name="q105"> C. Not equal comparison</label>
+                <label class="op"><input type="radio" name="q105"> D. Division</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">106. Which operators use short-circuit evaluation in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q106"> A. == and !=</label>
+                <label class="op"><input type="radio" name="q106"> B. & and |</label>
+                <label class="op" data-correct="true"><input type="radio" name="q106"> C. && and ||</label>
+                <label class="op"><input type="radio" name="q106"> D. + and -</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">107. What does Math.sqrt() compute?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q107"> A. The square of a number</label>
+                <label class="op"><input type="radio" name="q107"> B. The cube root</label>
+                <label class="op" data-correct="true"><input type="radio" name="q107"> C. The square root</label>
+                <label class="op"><input type="radio" name="q107"> D. The absolute value</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">108. Trigonometric functions in the Math class accept arguments in:</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q108"> A. Degrees</label>
+                <label class="op" data-correct="true"><input type="radio" name="q108"> B. Radians</label>
+                <label class="op"><input type="radio" name="q108"> C. Gradians</label>
+                <label class="op"><input type="radio" name="q108"> D. Turns</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">109. Which constant represents positive infinity in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q109"> A. Math.INFINITY</label>
+                <label class="op"><input type="radio" name="q109"> B. Integer.MAX_VALUE</label>
+                <label class="op" data-correct="true"><input type="radio" name="q109"> C. Double.POSITIVE_INFINITY</label>
+                <label class="op"><input type="radio" name="q109"> D. Float.INF</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">110. Which class provides unlimited precision integer arithmetic in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q110"> A. LongInteger</label>
+                <label class="op" data-correct="true"><input type="radio" name="q110"> B. BigInteger</label>
+                <label class="op"><input type="radio" name="q110"> C. PrecisionInt</label>
+                <label class="op"><input type="radio" name="q110"> D. MathInteger</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">111. Java packages must be declared in all lower case by convention.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q111"> A. True</label>
+                <label class="op"><input type="radio" name="q111"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">112. Math.random() can return the exact value 1.0.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q112"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q112"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">113. What is the result of: int x[]={1,5,6,8}; for(int i: x) { System.out.print(i); }?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q113"> A. 1,5,6,8</label>
+                <label class="op"><input type="radio" name="q113"> B. 1</label>
+                <label class="op" data-correct="true"><input type="radio" name="q113"> C. 1568</label>
+                <label class="op"><input type="radio" name="q113"> D. 18</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">114. Given x==y is true, what does this print: (x==y) ? print("5"): (x==z)? print("2"): print("3")?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q114"> A. 5</label>
+                <label class="op"><input type="radio" name="q114"> B. 3</label>
+                <label class="op"><input type="radio" name="q114"> C. x</label>
+                <label class="op"><input type="radio" name="q114"> D. error</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">115. The continue statement means skip the current iteration and jump to the next one.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q115"> A. True</label>
+                <label class="op"><input type="radio" name="q115"> B. False</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 6: Extra Practice - OOP & Advanced</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">116. Java supports multi-level inheritance (A extends B, B extends C).</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q116"> A. True</label>
+                <label class="op"><input type="radio" name="q116"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">117. Java supports multiple inheritance of type through interfaces.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q117"> A. True</label>
+                <label class="op"><input type="radio" name="q117"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">118. Constructors have a return data type.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q118"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q118"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">119. What are the three characteristics of objects in OOP?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q119"> A. Type, value, and scope</label>
+                <label class="op" data-correct="true"><input type="radio" name="q119"> B. State, behavior, and identity</label>
+                <label class="op"><input type="radio" name="q119"> C. Class, method, and field</label>
+                <label class="op"><input type="radio" name="q119"> D. Public, private, and protected</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">120. Which provides the 'behavior' of an object in OOP?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q120"> A. Instance variables</label>
+                <label class="op"><input type="radio" name="q120"> B. Constructors</label>
+                <label class="op" data-correct="true"><input type="radio" name="q120"> C. Methods</label>
+                <label class="op"><input type="radio" name="q120"> D. Fields</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">121. Which provides the 'state' of an object in OOP?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q121"> A. Methods</label>
+                <label class="op"><input type="radio" name="q121"> B. Constructors</label>
+                <label class="op"><input type="radio" name="q121"> C. Static variables</label>
+                <label class="op" data-correct="true"><input type="radio" name="q121"> D. Instance variables</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">122. According to Java naming conventions, how should method and variable names begin?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q122"> A. With an uppercase letter</label>
+                <label class="op" data-correct="true"><input type="radio" name="q122"> B. With a lowercase letter</label>
+                <label class="op"><input type="radio" name="q122"> C. With an underscore</label>
+                <label class="op"><input type="radio" name="q122"> D. With a number</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">123. What happens when you call a private method from outside its class?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q123"> A. It runs but issues a warning</label>
+                <label class="op"><input type="radio" name="q123"> B. It returns null</label>
+                <label class="op" data-correct="true"><input type="radio" name="q123"> C. It causes a compile-time error</label>
+                <label class="op"><input type="radio" name="q123"> D. It causes a runtime error</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">124. A final variable's value can be changed after initial assignment.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q124"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q124"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">125. A static variable's value can be changed after initial assignment.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q125"> A. True</label>
+                <label class="op"><input type="radio" name="q125"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">126. What does the final keyword mean when applied to a class?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q126"> A. The class cannot be instantiated</label>
+                <label class="op" data-correct="true"><input type="radio" name="q126"> B. The class cannot be subclassed</label>
+                <label class="op"><input type="radio" name="q126"> C. The class has no methods</label>
+                <label class="op"><input type="radio" name="q126"> D. The class is abstract</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">127. In the constructor life-cycle, what is the correct order of phases?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q127"> A. Execute body &rarr; Initialize vars &rarr; Call super</label>
+                <label class="op"><input type="radio" name="q127"> B. Initialize vars &rarr; Call super &rarr; Execute body</label>
+                <label class="op" data-correct="true"><input type="radio" name="q127"> C. Call super &rarr; Initialize vars &rarr; Execute body</label>
+                <label class="op"><input type="radio" name="q127"> D. Call super &rarr; Execute body &rarr; Initialize vars</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">128. Only which type of methods can be overridden in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q128"> A. Static methods only</label>
+                <label class="op"><input type="radio" name="q128"> B. Private methods only</label>
+                <label class="op" data-correct="true"><input type="radio" name="q128"> C. Non-static methods</label>
+                <label class="op"><input type="radio" name="q128"> D. Final methods</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">129. What does super.methodName() allow you to do?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q129"> A. Call a method from a different package</label>
+                <label class="op" data-correct="true"><input type="radio" name="q129"> B. Call the overridden version of a method from the parent class</label>
+                <label class="op"><input type="radio" name="q129"> C. Create a new instance of the parent</label>
+                <label class="op"><input type="radio" name="q129"> D. Access private fields of the parent</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">130. What is the CLASSPATH environment variable used for?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q130"> A. Define JDK installation location</label>
+                <label class="op" data-correct="true"><input type="radio" name="q130"> B. List directories where Java looks for class files</label>
+                <label class="op"><input type="radio" name="q130"> C. Set the default package for all classes</label>
+                <label class="op"><input type="radio" name="q130"> D. Configure Java memory settings</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">131. The @Override annotation tells the compiler the method is intended to override a parent method.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q131"> A. True</label>
+                <label class="op"><input type="radio" name="q131"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">132. Fields with the default (package-private) modifier are accessible from subclasses outside the package.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q132"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q132"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">133. JavaDoc comments use which syntax?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q133"> A. // comment</label>
+                <label class="op"><input type="radio" name="q133"> B. /* comment */</label>
+                <label class="op" data-correct="true"><input type="radio" name="q133"> C. /** comment */</label>
+                <label class="op"><input type="radio" name="q133"> D. #comment</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">134. An abstract class can contain both concrete methods and abstract methods.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q134"> A. True</label>
+                <label class="op"><input type="radio" name="q134"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">135. Polymorphism allows us to:</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q135"> A. Implement multiple interfaces</label>
+                <label class="op" data-correct="true"><input type="radio" name="q135"> B. Treat objects of different subclasses through a common superclass reference</label>
+                <label class="op"><input type="radio" name="q135"> C. Hide variables with getters/setters</label>
+                <label class="op"><input type="radio" name="q135"> D. Define multiple constructors</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 7: Extra Practice - Java 2D & Graphics</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">136. What is the origin point of Java's coordinate system?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q136"> A. (1, 1)</label>
+                <label class="op" data-correct="true"><input type="radio" name="q136"> B. (0,0)</label>
+                <label class="op"><input type="radio" name="q136"> C. (100, 100)</label>
+                <label class="op"><input type="radio" name="q136"> D. (0, 1)</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">137. Which method triggers a call to paint() in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q137"> A. refresh()</label>
+                <label class="op"><input type="radio" name="q137"> B. update()</label>
+                <label class="op"><input type="radio" name="q137"> C. redraw()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q137"> D. repaint()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">138. Which method draws a filled 3D rectangle that appears raised or lowered?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q138"> A. drawRoundRect()</label>
+                <label class="op"><input type="radio" name="q138"> B. fillRoundRect()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q138"> C. fill3DRect()</label>
+                <label class="op"><input type="radio" name="q138"> D. draw3DRect()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">139. Which class extends Graphics to provide Java 2D API capabilities?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q139"> A. Graphics3D</label>
+                <label class="op" data-correct="true"><input type="radio" name="q139"> B. Graphics2D</label>
+                <label class="op"><input type="radio" name="q139"> C. GraphicsContext</label>
+                <label class="op"><input type="radio" name="q139"> D. GraphicsPlus</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">140. Which package contains Java 2D shape classes like Ellipse2D and Rectangle2D?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q140"> A. java.awt.shapes</label>
+                <label class="op"><input type="radio" name="q140"> B. java.awt.draw</label>
+                <label class="op" data-correct="true"><input type="radio" name="q140"> C. java.awt.geom</label>
+                <label class="op"><input type="radio" name="q140"> D. java.awt.2d</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">141. Which class is used to fill shapes with a gradient color effect in Java 2D?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q141"> A. TexturePaint</label>
+                <label class="op" data-correct="true"><input type="radio" name="q141"> B. GradientPaint</label>
+                <label class="op"><input type="radio" name="q141"> C. ColorFill</label>
+                <label class="op"><input type="radio" name="q141"> D. BasicStroke</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">142. Which class is used to fill a shape with a texture/image pattern in Java 2D?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q142"> A. GradientPaint</label>
+                <label class="op"><input type="radio" name="q142"> B. PatternFill</label>
+                <label class="op" data-correct="true"><input type="radio" name="q142"> C. TexturePaint</label>
+                <label class="op"><input type="radio" name="q142"> D. BufferedPaint</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">143. Which class controls the line thickness and style in Java 2D?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q143"> A. LineWidth</label>
+                <label class="op"><input type="radio" name="q143"> B. StrokeWidth</label>
+                <label class="op" data-correct="true"><input type="radio" name="q143"> C. BasicStroke</label>
+                <label class="op"><input type="radio" name="q143"> D. PenSize</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">144. Which class in Java 2D is used to build custom shapes from lines and curves?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q144"> A. CustomShape</label>
+                <label class="op"><input type="radio" name="q144"> B. Polygon</label>
+                <label class="op" data-correct="true"><input type="radio" name="q144"> C. GeneralPath</label>
+                <label class="op"><input type="radio" name="q144"> D. PathBuilder</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">145. What method is called on GeneralPath to set the starting point of a shape?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q145"> A. startAt()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q145"> B. moveTo()</label>
+                <label class="op"><input type="radio" name="q145"> C. beginAt()</label>
+                <label class="op"><input type="radio" name="q145"> D. setStart()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">146. What method is used to close a GeneralPath shape?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q146"> A. close()</label>
+                <label class="op"><input type="radio" name="q146"> B. finish()</label>
+                <label class="op"><input type="radio" name="q146"> C. end()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q146"> D. closePath()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">147. Which method of Graphics2D is used to set the paint (color or pattern)?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q147"> A. setColor()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q147"> B. setPaint()</label>
+                <label class="op"><input type="radio" name="q147"> C. setFill()</label>
+                <label class="op"><input type="radio" name="q147"> D. applyPaint()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">148. Which method of Graphics2D is used to rotate the coordinate system?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q148"> A. spin()</label>
+                <label class="op"><input type="radio" name="q148"> B. turn()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q148"> C. rotate()</label>
+                <label class="op"><input type="radio" name="q148"> D. revolve()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">149. Which method of Graphics2D translates (moves) the origin of the coordinate system?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q149"> A. move()</label>
+                <label class="op"><input type="radio" name="q149"> B. shift()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q149"> C. translate()</label>
+                <label class="op"><input type="radio" name="q149"> D. offset()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">150. The class java.awt.Graphics is abstract and cannot be directly instantiated.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q150"> A. True</label>
+                <label class="op"><input type="radio" name="q150"> B. False</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 8: Java Swing Components</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">151. What is Java Swing primarily used for?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q151"> A. Creating command-line tools</label>
+                <label class="op"><input type="radio" name="q151"> B. Managing databases</label>
+                <label class="op" data-correct="true"><input type="radio" name="q151"> C. Creating GUI desktop applications</label>
+                <label class="op"><input type="radio" name="q151"> D. Building web servers</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">152. Java Swing is part of which set of classes?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q152"> A. Java Web Toolkit</label>
+                <label class="op" data-correct="true"><input type="radio" name="q152"> B. Java Foundation Classes (JFC)</label>
+                <label class="op"><input type="radio" name="q152"> C. Java Native Interface (JNI)</label>
+                <label class="op"><input type="radio" name="q152"> D. Java Database Connectivity (JDBC)</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">153. Which Swing component is used as the main container to create a window?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q153"> A. JFrame</label>
+                <label class="op"><input type="radio" name="q153"> B. JPanel</label>
+                <label class="op"><input type="radio" name="q153"> C. JWindow</label>
+                <label class="op"><input type="radio" name="q153"> D. JDesktop</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">154. Which Swing component is used as a container for grouping other components?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q154"> A. JFrame</label>
+                <label class="op" data-correct="true"><input type="radio" name="q154"> B. JPanel</label>
+                <label class="op"><input type="radio" name="q154"> C. JLabel</label>
+                <label class="op"><input type="radio" name="q154"> D. JGroup</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">155. If you need to display read-only text or an image on the screen, which component is best?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q155"> A. JTextField</label>
+                <label class="op"><input type="radio" name="q155"> B. JButton</label>
+                <label class="op" data-correct="true"><input type="radio" name="q155"> C. JLabel</label>
+                <label class="op"><input type="radio" name="q155"> D. JTextPane</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">156. Which Swing component represents a clickable button?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q156"> A. JClick</label>
+                <label class="op"><input type="radio" name="q156"> B. JAction</label>
+                <label class="op"><input type="radio" name="q156"> C. JSubmit</label>
+                <label class="op" data-correct="true"><input type="radio" name="q156"> D. JButton</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">157. Which component allows the user to enter a single line of text?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q157"> A. JTextArea</label>
+                <label class="op" data-correct="true"><input type="radio" name="q157"> B. JTextField</label>
+                <label class="op"><input type="radio" name="q157"> C. JLabel</label>
+                <label class="op"><input type="radio" name="q157"> D. JTextInput</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">158. Which component allows users to select or deselect an option (like a tick box)?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q158"> A. JCheckBox</label>
+                <label class="op"><input type="radio" name="q158"> B. JRadioButton</label>
+                <label class="op"><input type="radio" name="q158"> C. JTick</label>
+                <label class="op"><input type="radio" name="q158"> D. JComboBox</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">159. Which component is used when a user must choose exactly one option from a group?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q159"> A. JCheckBox</label>
+                <label class="op"><input type="radio" name="q159"> B. JSelector</label>
+                <label class="op" data-correct="true"><input type="radio" name="q159"> C. JRadioButton</label>
+                <label class="op"><input type="radio" name="q159"> D. JToggle</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">160. Which component provides a dropdown selection list for the user?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q160"> A. JList</label>
+                <label class="op"><input type="radio" name="q160"> B. JDrop</label>
+                <label class="op"><input type="radio" name="q160"> C. JMenu</label>
+                <label class="op" data-correct="true"><input type="radio" name="q160"> D. JComboBox</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">161. What method is used to set the exact width and height of a JFrame?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q161"> A. setBounds()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q161"> B. setSize()</label>
+                <label class="op"><input type="radio" name="q161"> C. setDimensions()</label>
+                <label class="op"><input type="radio" name="q161"> D. setScale()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">162. Which method closes the application completely when the user clicks the 'X' on a JFrame?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q162"> A. frame.closeOnExit()</label>
+                <label class="op"><input type="radio" name="q162"> B. frame.setDefault()</label>
+                <label class="op" data-correct="true"><input type="radio" name="q162"> C. frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</label>
+                <label class="op"><input type="radio" name="q162"> D. frame.exit()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">163. What method makes the JFrame actually appear on the screen?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q163"> A. setVisible(true)</label>
+                <label class="op"><input type="radio" name="q163"> B. show()</label>
+                <label class="op"><input type="radio" name="q163"> C. display()</label>
+                <label class="op"><input type="radio" name="q163"> D. render()</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">164. By default, a JFrame is immediately visible as soon as it is created.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q164"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q164"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">165. If you use setLayout(null), how must you position your components?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q165"> A. They arrange automatically</label>
+                <label class="op" data-correct="true"><input type="radio" name="q165"> B. Using the setBounds() method manually</label>
+                <label class="op"><input type="radio" name="q165"> C. Using the align() method</label>
+                <label class="op"><input type="radio" name="q165"> D. They cannot be positioned</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">166. In what package are Java Swing components typically located?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q166"> A. java.awt</label>
+                <label class="op"><input type="radio" name="q166"> B. java.gui</label>
+                <label class="op"><input type="radio" name="q166"> C. java.window</label>
+                <label class="op" data-correct="true"><input type="radio" name="q166"> D. javax.swing</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">167. Swing components are considered "lightweight" and platform-independent.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q167"> A. True</label>
+                <label class="op"><input type="radio" name="q167"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">168. When instantiating a JButton with text, what is the correct syntax?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q168"> A. new JButton.setText("Click");</label>
+                <label class="op" data-correct="true"><input type="radio" name="q168"> B. new JButton("Click Me");</label>
+                <label class="op"><input type="radio" name="q168"> C. JButton b = "Click Me";</label>
+                <label class="op"><input type="radio" name="q168"> D. new ButtonText("Click Me");</label>
+            </div>
+        </div>
+
+        <h3 class="section-title">Section 9: Polymorphism, Static & Syntax</h3>
+
+        <div class="mcq">
+            <div class="mcq-q">169. What are the main benefits of Inheritance in Java?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q169"> A. Code reusability</label>
+                <label class="op"><input type="radio" name="q169"> B. Improved maintainability</label>
+                <label class="op"><input type="radio" name="q169"> C. Method overriding support</label>
+                <label class="op" data-correct="true"><input type="radio" name="q169"> D. All of the above</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">170. A constructor in Java must have:</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q170"> A. A void return type</label>
+                <label class="op" data-correct="true"><input type="radio" name="q170"> B. No return type at all</label>
+                <label class="op"><input type="radio" name="q170"> C. The ability to return an Object</label>
+                <label class="op"><input type="radio" name="q170"> D. A different name than the class</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">171. If no constructor is defined in a class, Java provides a default constructor automatically.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q171"> A. True</label>
+                <label class="op"><input type="radio" name="q171"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">172. Method overloading is an example of what type of polymorphism?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q172"> A. Compile-time polymorphism</label>
+                <label class="op"><input type="radio" name="q172"> B. Run-time polymorphism</label>
+                <label class="op"><input type="radio" name="q172"> C. Encapsulation</label>
+                <label class="op"><input type="radio" name="q172"> D. Dynamic binding</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">173. Method overriding is an example of what type of polymorphism?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q173"> A. Compile-time polymorphism</label>
+                <label class="op" data-correct="true"><input type="radio" name="q173"> B. Run-time polymorphism</label>
+                <label class="op"><input type="radio" name="q173"> C. Static binding</label>
+                <label class="op"><input type="radio" name="q173"> D. Abstraction</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">174. For method overloading to work, what must be different between the methods?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q174"> A. The return type</label>
+                <label class="op"><input type="radio" name="q174"> B. The visibility modifier</label>
+                <label class="op" data-correct="true"><input type="radio" name="q174"> C. The parameter list (number/type)</label>
+                <label class="op"><input type="radio" name="q174"> D. The method name</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">175. What does the static keyword do when applied to a variable?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q175"> A. It makes the variable unchangeable (constant)</label>
+                <label class="op"><input type="radio" name="q175"> B. It makes the variable private</label>
+                <label class="op" data-correct="true"><input type="radio" name="q175"> C. It shares the variable across all objects of the class</label>
+                <label class="op"><input type="radio" name="q175"> D. It deletes the variable after use</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">176. How can a static method be called?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q176"> A. Directly using the class name, without creating an object</label>
+                <label class="op"><input type="radio" name="q176"> B. Only after instantiating an object</label>
+                <label class="op"><input type="radio" name="q176"> C. Only from within a constructor</label>
+                <label class="op"><input type="radio" name="q176"> D. Only from other static methods in other packages</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">177. An interface in Java is a blueprint that only contains abstract methods and constants.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q177"> A. True</label>
+                <label class="op"><input type="radio" name="q177"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">178. Interfaces in Java are primarily used to achieve:</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q178"> A. Encapsulation and security</label>
+                <label class="op"><input type="radio" name="q178"> B. Polymorphism and loops</label>
+                <label class="op" data-correct="true"><input type="radio" name="q178"> C. Abstraction and multiple inheritance</label>
+                <label class="op"><input type="radio" name="q178"> D. Speed and memory optimization</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">179. Which keyword is used by a class to inherit from an Interface?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q179"> A. extends</label>
+                <label class="op" data-correct="true"><input type="radio" name="q179"> B. implements</label>
+                <label class="op"><input type="radio" name="q179"> C. inherits</label>
+                <label class="op"><input type="radio" name="q179"> D. uses</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">180. In the Food Ordering System example, Pizza and Burger classes implemented the prepare() method differently. This is an example of:</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q180"> A. Method overriding</label>
+                <label class="op"><input type="radio" name="q180"> B. Method overloading</label>
+                <label class="op"><input type="radio" name="q180"> C. Static variables</label>
+                <label class="op"><input type="radio" name="q180"> D. Constructors</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">181. What annotation tells the compiler that a child class is intentionally replacing a parent's method?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q181"> A. @Super</label>
+                <label class="op"><input type="radio" name="q181"> B. @Inherit</label>
+                <label class="op"><input type="radio" name="q181"> C. @Replace</label>
+                <label class="op" data-correct="true"><input type="radio" name="q181"> D. @Override</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">182. You can instantiate an interface directly by writing new PaymentGateway();.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q182"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q182"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">183. When a loop needs to guarantee that its body will execute AT LEAST once, which loop should be used?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q183"> A. for loop</label>
+                <label class="op" data-correct="true"><input type="radio" name="q183"> B. do-while loop</label>
+                <label class="op"><input type="radio" name="q183"> C. while loop</label>
+                <label class="op"><input type="radio" name="q183"> D. for-each loop</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">184. What does the continue statement do when placed inside a loop?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q184"> A. It stops the loop entirely</label>
+                <label class="op"><input type="radio" name="q184"> B. It pauses the loop for a few seconds</label>
+                <label class="op" data-correct="true"><input type="radio" name="q184"> C. It skips the rest of the current iteration and jumps to the next</label>
+                <label class="op"><input type="radio" name="q184"> D. It restarts the program</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">185. Where is Java widely used today?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q185"> A. Web, Mobile Apps (Android), and Enterprise Software</label>
+                <label class="op"><input type="radio" name="q185"> B. Only in simple web pages</label>
+                <label class="op"><input type="radio" name="q185"> C. Only in Apple iOS development</label>
+                <label class="op"><input type="radio" name="q185"> D. Nowhere, it is obsolete</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">186. By convention, a Java class name should start with an uppercase letter.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q186"> A. True</label>
+                <label class="op"><input type="radio" name="q186"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">187. To read dynamic user input from the console, which Java class is commonly used?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q187"> A. System.in</label>
+                <label class="op"><input type="radio" name="q187"> B. ConsoleReader</label>
+                <label class="op" data-correct="true"><input type="radio" name="q187"> C. Scanner</label>
+                <label class="op"><input type="radio" name="q187"> D. InputGet</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">188. When creating a new project in Eclipse, what environment must be configured to run the code?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q188"> A. Python Interpreter</label>
+                <label class="op" data-correct="true"><input type="radio" name="q188"> B. JRE (Java Runtime Environment)</label>
+                <label class="op"><input type="radio" name="q188"> C. C++ Compiler</label>
+                <label class="op"><input type="radio" name="q188"> D. Node.js</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">189. Method overloading allows you to have two methods with the exact same name and exact same parameters as long as they return different types.</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q189"> A. True</label>
+                <label class="op" data-correct="true"><input type="radio" name="q189"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">190. If a class implements an interface but does not define all of its abstract methods, the class must be declared as:</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q190"> A. Static</label>
+                <label class="op"><input type="radio" name="q190"> B. Private</label>
+                <label class="op" data-correct="true"><input type="radio" name="q190"> C. Abstract</label>
+                <label class="op"><input type="radio" name="q190"> D. Final</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">191. In the Employee example, if count is a static variable and we create 3 Employee objects, what is the value of count?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q191"> A. 1</label>
+                <label class="op" data-correct="true"><input type="radio" name="q191"> B. 3</label>
+                <label class="op"><input type="radio" name="q191"> C. 0</label>
+                <label class="op"><input type="radio" name="q191"> D. It throws an error</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">192. To write an infinite loop using a while statement, what is the most common syntax?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q192"> A. while (true) {</label>
+                <label class="op"><input type="radio" name="q192"> B. while (1) {}</label>
+                <label class="op"><input type="radio" name="q192"> C. loop { }</label>
+                <label class="op"><input type="radio" name="q192"> D. while (infinite) {}</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">193. The statement while ((num = scanner.nextInt()) != 0) does what?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q193"> A. Fails to compile</label>
+                <label class="op"><input type="radio" name="q193"> B. Loops exactly 10 times</label>
+                <label class="op" data-correct="true"><input type="radio" name="q193"> C. Continuously reads input until the user types 0</label>
+                <label class="op"><input type="radio" name="q193"> D. Skips all zeros</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">194. Which Java loop type contains an initialization, a condition, and an increment/decrement in a single line?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q194"> A. while loop</label>
+                <label class="op" data-correct="true"><input type="radio" name="q194"> B. for loop</label>
+                <label class="op"><input type="radio" name="q194"> C. do-while loop</label>
+                <label class="op"><input type="radio" name="q194"> D. if statement</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">195. To skip processing even numbers in a loop, what logic is used?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q195"> A. if (i % 2 == 0) continue;</label>
+                <label class="op"><input type="radio" name="q195"> B. if (i % 2 == 0) break;</label>
+                <label class="op"><input type="radio" name="q195"> C. if (i % 2 != 0) continue;</label>
+                <label class="op"><input type="radio" name="q195"> D. if (i == 2) skip;</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">196. If a parent class has a method draw(), and a child class modifies it, what concept is applied?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q196"> A. Overloading</label>
+                <label class="op" data-correct="true"><input type="radio" name="q196"> B. Overriding</label>
+                <label class="op"><input type="radio" name="q196"> C. Encapsulation</label>
+                <label class="op"><input type="radio" name="q196"> D. Interface implementation</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">197. When a static method modifies a static variable, the change is visible to all objects of that class.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q197"> A. True</label>
+                <label class="op"><input type="radio" name="q197"> B. False</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">198. What keyword is required to define a custom interface?</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q198"> A. interface</label>
+                <label class="op"><input type="radio" name="q198"> B. class</label>
+                <label class="op"><input type="radio" name="q198"> C. abstract</label>
+                <label class="op"><input type="radio" name="q198"> D. implements</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">199. A do-while loop condition is followed immediately by what punctuation mark?</div>
+            <div class="options">
+                <label class="op"><input type="radio" name="q199"> A. A colon :</label>
+                <label class="op"><input type="radio" name="q199"> B. Nothing</label>
+                <label class="op"><input type="radio" name="q199"> C. A comma ,</label>
+                <label class="op" data-correct="true"><input type="radio" name="q199"> D. A semicolon ;</label>
+            </div>
+        </div>
+        <div class="mcq">
+            <div class="mcq-q">200. The Scanner object should generally be closed using scanner.close() to prevent resource leaks.</div>
+            <div class="options">
+                <label class="op" data-correct="true"><input type="radio" name="q200"> A. True</label>
+                <label class="op"><input type="radio" name="q200"> B. False</label>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        const tabEl = document.querySelector(`.tab[onclick="showTab('${tabId}')"]`);
+        if(tabEl) tabEl.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    let score = 0;
+    let attempted = 0;
+    const totalPossible = document.querySelectorAll('.mcq').length;
+    document.getElementById('totalPossibleCount').textContent = totalPossible;
+
+    document.addEventListener("change", function(e) {
+        if(e.target.type === "radio") {
+            attempted++;
+            const optionsDiv = e.target.closest('.options');
+            const clickedOp = e.target.closest('.op');
+            
+            // Disable all inputs in this question
+            optionsDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
+            optionsDiv.querySelectorAll('.op').forEach(op => op.style.pointerEvents = 'none');
+            
+            // Check logic
+            if(clickedOp.dataset.correct === "true") {
+                score++;
+                clickedOp.classList.add("is-correct");
+            } else {
+                clickedOp.classList.add("is-wrong");
+                const correctOp = optionsDiv.querySelector('.op[data-correct="true"]');
+                if(correctOp) { correctOp.classList.add("is-correct"); }
+            }
+
+            // Update Score Bar
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('totalAttempted').textContent = attempted;
+        }
+    });
+
+    // Make the first tab active on load
+    showTab('guide');
+</script>
+</body>
+</html>
+
