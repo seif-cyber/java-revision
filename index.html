@@ -52,9 +52,19 @@
         .op.is-wrong::after { content: "✗"; margin-left: auto; color: var(--warning); font-weight: bold; font-size: 1.2rem; }
         
         footer { text-align: center; padding: 2rem; background: var(--secondary); color: white; margin-top: 4rem; }
-        .score-bar { position: sticky; top: 60px; background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 90; font-weight: bold; }
+        .score-bar { position: sticky; top: 60px; background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 90; font-weight: bold; transition: top 0.3s; }
         .score-bar .stats { font-size: 1.2rem; }
         .score-bar .progress-info { font-size: 0.9rem; opacity: 0.9; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            header p { font-size: 1rem; }
+            .tab { padding: 0.8rem 0.5rem; font-size: 0.85rem; flex: 1; text-align: center; }
+            .score-bar { top: 105px; padding: 0.6rem 1rem; }
+            .score-bar .stats { font-size: 1rem; }
+            .section-title { font-size: 1.2rem; margin-top: 2rem; }
+            .mcq { padding: 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -218,7 +228,7 @@
     
     <div id="mcqs" class="section">
         <div class="score-bar" id="scoreBar">
-            <span class="stats">النتيجة: <span id="currentScore">0</span> / <span id="totalAttempted">0</span></span>
+            <span class="stats">النتيجة: <span id="currentScore">0</span> / <span id="totalAttempted">0</span> (<span id="scorePercentage">0%</span>)</span>
             <span class="progress-info">إجمالي الأسئلة: <span id="totalPossibleCount">0</span></span>
         </div>
         <h3 class="section-title">Section 1: Basic Java Syntax</h3>
@@ -2045,8 +2055,10 @@
             }
 
             // Update Score Bar
+            const percent = attempted > 0 ? Math.round((score / attempted) * 100) : 0;
             document.getElementById('currentScore').textContent = score;
             document.getElementById('totalAttempted').textContent = attempted;
+            document.getElementById('scorePercentage').textContent = percent + '%';
         }
     });
 
